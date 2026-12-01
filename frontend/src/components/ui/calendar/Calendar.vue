@@ -21,18 +21,20 @@ const delegatedProps = reactiveOmit(props, "class", "layout", "placeholder")
 
 const placeholder = useVModel(props, "placeholder", emits, {
   passive: true,
-  defaultValue: props.defaultPlaceholder ?? today(getLocalTimeZone()),
+  defaultValue: (props.defaultPlaceholder ?? today(getLocalTimeZone())) as DateValue,
 }) as Ref<DateValue>
 
 const formatter = useDateFormatter(props.locale ?? "en")
 
 const yearRange = computed(() => {
-  return props.yearRange ?? createYearRange({
-    start: props?.minValue ?? (toRaw(props.placeholder) ?? props.defaultPlaceholder ?? today(getLocalTimeZone()))
-      .cycle("year", -100),
+  const referenceDate =
+    toRaw(placeholder.value) ??
+    props.defaultPlaceholder ??
+    today(getLocalTimeZone())
 
-    end: props?.maxValue ?? (toRaw(props.placeholder) ?? props.defaultPlaceholder ?? today(getLocalTimeZone()))
-      .cycle("year", 10),
+  return props.yearRange ?? createYearRange({
+    start: props.minValue ?? referenceDate.cycle("year", -100),
+    end: props.maxValue ?? referenceDate.cycle("year", 10),
   })
 })
 

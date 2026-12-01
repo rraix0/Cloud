@@ -58,18 +58,19 @@ let x = check_if_shared(db, CheckObjectShare {
                     if let Err(err) = x {
                         return Err((Status::BadRequest, err));
                     }
-                    "SELECT * omit share_id FROM files where parent_id = $parent_id;"
+                    "SELECT *, share_id.permissions[0] as permissions FROM files where parent_id = $parent_id;"
                 }
                 None => {
                     "{
                         LET $file_id = ((select VALUE file_id from shared where link_token = $share_token).first());
 
                         if $file_id != NONE {
-                            LET $one_file = select VALUE file_id.* OMIT share_id from shared where link_token = $share_token;
+                            LET $one_file = select *, share_id.permissions[0] as permissions from $file_id;
                             return $one_file;
                         } else {
                             LET $folder_id = (select VALUE folder_id from shared where link_token = $share_token).first();
-                            LET $files = select * omit share_id from files where parent_id = $folder_id;
+                            LET $permissions = (select VALUE permissions from shared where link_token = $share_token).first();
+                            LET $files = select *, $permissions as permissions from files where parent_id = $folder_id;
                             return $files
                         };
 

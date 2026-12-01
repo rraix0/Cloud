@@ -17,6 +17,7 @@ pub struct ObjectType {
     pub user_id: Thing,
     pub thumbnail: Option<Bytes>,
     pub share: Option<Vec<ShareType>>,
+    pub permissions: Option<Vec<String>>,
 }
 
 #[derive(Deserialize, Serialize, Debug)]

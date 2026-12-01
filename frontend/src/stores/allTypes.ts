@@ -34,6 +34,7 @@ export interface Folder {
   updated_at: Date,
   user_id: Thing,
   share?: SharedData[],
+  permissions?: string[],
 }
 
 export interface File {
@@ -53,6 +54,7 @@ export interface File {
   user_id: Thing,
   thumbnail: number[][] | null, // change it to bytes
   share?: SharedData[],
+  permissions?: string[],
 }
 
 export interface ShareDataForm {

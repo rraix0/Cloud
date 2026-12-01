@@ -13,6 +13,7 @@ pub struct Folder {
     pub updated_at: Option<Datetime>,
     pub user_id: Thing,
     pub share: Option<Vec<ShareType>>,
+    pub permissions: Option<Vec<String>>,
 }
 
 #[derive(Deserialize, Serialize, Debug, Clone)]

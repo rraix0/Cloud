@@ -53,7 +53,7 @@ const getImgFromBase64 = (thumbnail: any) => {
 import type {Folder as FolderType,  File as FileType} from '@/stores/allTypes.ts'
 import FoldersComponent from '@/views/panel/components/explorer/file_table/foldersComponent.vue'
 import FilesComponent from '@/views/panel/components/explorer/file_table/filesComponent.vue'
-
+/*
 
 // DROPDOWN MENU SHARE BUTTON LOGIC
 const getPermission = (item:FolderType | FileType, perm: string):boolean => {
@@ -76,6 +76,8 @@ const togglePermission = (item:FolderType | FileType, perm: string) => {
 }
 
 const share_expiration_date = ref();
+
+ */
 </script>
 
 <template>
